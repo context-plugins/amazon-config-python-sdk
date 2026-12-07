@@ -1,0 +1,19 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class ConformancePackComplianceStatus(str, Enum):
+    """The status of the conformance pack."""
+
+    COMPLIANT = "COMPLIANT"
+    NON_COMPLIANT = "NON_COMPLIANT"
+    INSUFFICIENT_DATA = "INSUFFICIENT_DATA"
+
+    __str__ = str.__str__
+
+
+ConformancePackComplianceStatusOrStr: TypeAlias = Annotated[
+    ConformancePackComplianceStatus | str, open_enum_validator(ConformancePackComplianceStatus)
+]
